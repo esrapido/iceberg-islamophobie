@@ -2,15 +2,74 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>L'iceberg des actes islamophobes en France</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'iceberg des actes antimusulmans en France</title>
+  <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 </head>
 <body>
-  <h1>L'iceberg des actes islamophobes en France</h1>
-  <p>Projet en cours – M2 Visualisation interactive de données, Lyon 1.</p>
-  <div id="viz"></div>
-  <script>
-    d3.select("#viz").append("p").text("D3 est bien chargé ✔");
-  </script>
+  <header class="hero">
+    <p class="kicker">M2 Visualisation interactive de données · Lyon 1</p>
+    <h1>L'iceberg des actes antimusulmans en France</h1>
+    <p class="lead">
+      En 2025, <strong>326 actes antimusulmans</strong> ont été officiellement recensés, mais seule 1 victime sur 20 porte plainte (enquête VRS).
+      Cliquez sur n'importe quel carré pour voir le type d'acte correspondant.
+    </p>
+  </header>
+
+  <main>
+    <section class="viz-section" id="section-iceberg">
+      <!-- Légende à 2 couleurs -->
+      <div class="legend-bar">
+        <div class="legend-item">
+          <span class="swatch swatch-recense"></span>
+          <span>Actes recensés (Ministère de l'Intérieur, 2025) : <strong>326</strong></span>
+        </div>
+        <div class="legend-item">
+          <span class="swatch swatch-non-recense"></span>
+          <span>Actes non recensés (estimation VRS, 95 %) : <strong>6 194</strong></span>
+        </div>
+      </div>
+
+      <!-- Panneau d'inspection au clic -->
+      <div id="act-detail-panel" class="detail-panel">
+        <p class="detail-placeholder">
+          <strong>Cliquez sur un carré</strong> (orange ou bleu) dans la grille ci-dessous pour afficher le type d'acte correspondant.
+        </p>
+      </div>
+
+      <!-- Conteneur du Waffle Chart D3 -->
+      <div id="viz-iceberg"></div>
+    </section>
+
+    <!-- MODULE : DIAGRAMME DE FLUX (DOUBLE FILTRE) -->
+    <section class="viz-section" id="section-filtre">
+      <div class="section-header-row">
+        <div>
+          <h2>Pourquoi l'essentiel reste invisible : le trajet de 1 000 actes subis</h2>
+          <p class="lead">
+            Cliquez sur un type d'acte <strong>à gauche</strong> pour isoler son parcours, voir où il bloque <strong>au milieu</strong> et ce qu'il en ressort <strong>à droite</strong> dans les chiffres officiels.
+          </p>
+        </div>
+        <button id="reset-flow-btn" class="reset-btn" hidden>↺ Voir tous les flux</button>
+      </div>
+
+      <!-- Panneau explicatif du cycle sélectionné -->
+      <div id="flow-detail-panel" class="detail-panel">
+        <p class="detail-placeholder">
+          👆 <strong>Vue d'ensemble (1 000 actes subis) :</strong> 950 actes s'arrêtent en chemin et seuls <strong>50 (5 %)</strong> ressortent à droite. Cliquez sur une catégorie à gauche pour tracer son cycle précis.
+        </p>
+      </div>
+
+      <!-- Conteneur SVG D3 -->
+      <div id="viz-filtre"></div>
+    </section>
+
+  </main>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <script src="js/iceberg.js"></script>
+  <!--<script src="js/filtre.js"></script>-->
 </body>
 </html>
